@@ -1,5 +1,14 @@
-# Firebase Studio
+# pytyvofinanciero
 
-This is a NextJS starter in Firebase Studio.
+Salud Financiera — Pytyvo Financiero (Next.js + Firebase).
 
-To get started, take a look at src/app/page.tsx.
+## Desarrollo
+
+```bash
+npm install
+npm run dev
+```
+
+Punto de entrada principal: `src/app/page.tsx`.
+
+Despliegue y variables: ver `VERCEL.md` y `DEPLOY.txt`.
