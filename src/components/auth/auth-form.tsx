@@ -107,13 +107,17 @@ export function AuthForm({ type }: AuthFormProps) {
     }
     setIsLoading(true);
     setMessage(null);
-    const { success, error } = await sendPasswordReset();
+    const { success, error } = await sendPasswordReset(email.trim());
     if (success) {
       setMessage({ type: "success", content: "Se ha enviado un enlace a tu correo para restablecer tu contraseña." });
     } else {
       let friendlyError = "No se pudo enviar el correo de restablecimiento. Inténtalo de nuevo más tarde.";
-      if (error?.includes("auth/user-not-found")) {
+      if (error === "auth/user-not-found" || error?.includes("auth/user-not-found")) {
         friendlyError = "No se encontró ningún usuario con ese correo electrónico.";
+      } else if (error === "auth/invalid-email" || error?.includes("invalid-email")) {
+        friendlyError = "El correo electrónico no es válido.";
+      } else if (error === "auth/too-many-requests" || error?.includes("too-many-requests")) {
+        friendlyError = "Demasiados intentos. Esperá unos minutos y probá de nuevo.";
       }
       setMessage({ type: "error", content: friendlyError });
     }
