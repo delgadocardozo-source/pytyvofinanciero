@@ -21,7 +21,7 @@ interface AuthContextType {
   signInWithEmailPassword: (credentials: AuthCredentials) => Promise<{ success: boolean; error: string | null }>;
   signOut: () => Promise<void>;
   resendVerificationEmail: () => Promise<{ success: boolean, error?: string }>;
-  sendPasswordReset: () => Promise<{ success: boolean; error?: string | null; }>;
+  sendPasswordReset: (email?: string) => Promise<{ success: boolean; error?: string | null; }>;
   updateUserProfile: (payload: UpdateProfilePayload) => Promise<{ success: boolean; error?: string | null; }>;
 }
 
@@ -95,15 +95,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }
 
-  const sendPasswordReset = async () => {
-    if (!auth.currentUser || !auth.currentUser.email) {
-      return { success: false, error: 'Usuario no encontrado.' };
+  const sendPasswordReset = async (emailFromForm?: string) => {
+    const trimmed = emailFromForm?.trim() || '';
+    const targetEmail = trimmed || auth.currentUser?.email || '';
+    if (!targetEmail) {
+      return { success: false, error: 'Ingresá tu correo o iniciá sesión para restablecer la contraseña.' };
     }
     try {
-      await sendPasswordResetEmail(auth, auth.currentUser.email);
+      await sendPasswordResetEmail(auth, targetEmail);
       return { success: true, error: null };
     } catch (error: any) {
-      return { success: false, error: error.message };
+      const code = error?.code as string | undefined;
+      if (code === 'auth/user-not-found') {
+        return { success: false, error: 'auth/user-not-found' };
+      }
+      if (code === 'auth/invalid-email') {
+        return { success: false, error: 'auth/invalid-email' };
+      }
+      if (code === 'auth/too-many-requests') {
+        return { success: false, error: 'auth/too-many-requests' };
+      }
+      return { success: false, error: error?.message ?? 'Error desconocido' };
     }
   };
 
