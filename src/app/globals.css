@@ -1,0 +1,206 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 120 60% 97%; /* Honeydew Light */
+    --foreground: 220 13% 28%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 28%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 28%;
+    --primary: 120 61% 50%; /* Lime Green */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 220 13% 28%;
+    --muted: 210 20% 94%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 45 93% 47%; /* Gold/Yellow */
+    --accent-foreground: 220 13% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 88%;
+    --input: 210 20% 92%;
+    --ring: 120 61% 50%;
+    --chart-1: 120 61% 45%; /* Darker Lime */
+    --chart-2: 120 50% 65%; /* Lighter Lime */
+    --chart-3: 45 80% 55%;
+    --chart-4: 20 65% 60%;
+    --chart-5: 0 75% 55%;
+    --radius: 0.5rem;
+    --sidebar-background: 220 13% 22%; /* Darker version of foreground */
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 158 52% 43%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 30%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 13% 30%;
+    --sidebar-ring: 158 52% 43%;
+  }
+  .dark {
+    --background: 220 13% 10%;
+    --foreground: 210 20% 85%;
+    --card: 220 13% 15%;
+    --card-foreground: 210 20% 85%;
+    --popover: 220 13% 15%;
+    --popover-foreground: 210 20% 85%;
+    --primary: 120 61% 50%; /* Brighter primary for dark mode */
+    --primary-foreground: 220 13% 10%;
+    --secondary: 220 13% 22%;
+    --secondary-foreground: 210 20% 95%;
+    --muted: 220 13% 22%;
+    --muted-foreground: 210 20% 75%;
+    --accent: 45 93% 47%; /* Brighter accent for dark mode */
+    --accent-foreground: 220 13% 10%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 22%;
+    --input: 220 13% 22%;
+    --ring: 120 61% 50%;
+    --chart-1: 120 61% 50%;
+    --chart-2: 120 50% 70%;
+    --chart-3: 45 80% 55%;
+    --chart-4: 20 65% 60%;
+    --chart-5: 0 75% 55%;
+    --sidebar-background: 220 13% 10%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 158 52% 53%;
+    --sidebar-primary-foreground: 210 20% 95%;
+    --sidebar-accent: 220 13% 22%;
+    --sidebar-accent-foreground: 210 20% 95%;
+    --sidebar-border: 220 13% 22%;
+    --sidebar-ring: 158 52% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Shepherd Tour Styles */
+.shepherd-element {
+  background-color: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  @apply rounded-lg shadow-xl;
+  max-width: 400px;
+}
+
+.shepherd-arrow,
+.shepherd-arrow:before {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+}
+
+.shepherd-element[data-popper-placement^='top'] > .shepherd-arrow {
+  bottom: -8px;
+  border-width: 8px 8px 0 8px;
+  border-top-color: hsl(var(--border));
+}
+.shepherd-element[data-popper-placement^='top'] > .shepherd-arrow:before {
+    content: "";
+    bottom: 1px;
+    margin-left: -8px;
+    border-width: 8px 8px 0 8px;
+    border-top-color: hsl(var(--card));
+}
+
+.shepherd-element[data-popper-placement^='bottom'] > .shepherd-arrow {
+  top: -8px;
+  border-width: 0 8px 8px 8px;
+  border-bottom-color: hsl(var(--border));
+}
+.shepherd-element[data-popper-placement^='bottom'] > .shepherd-arrow:before {
+    content: "";
+    top: 1px;
+    margin-left: -8px;
+    border-width: 0 8px 8px 8px;
+    border-bottom-color: hsl(var(--card));
+}
+
+.shepherd-element[data-popper-placement^='right'] > .shepherd-arrow {
+  left: -8px;
+  border-width: 8px 8px 8px 0;
+  border-right-color: hsl(var(--border));
+}
+.shepherd-element[data-popper-placement^='right'] > .shepherd-arrow:before {
+    content: "";
+    left: 1px;
+    margin-top: -8px;
+    border-width: 8px 8px 8px 0;
+    border-right-color: hsl(var(--card));
+}
+
+.shepherd-element[data-popper-placement^='left'] > .shepherd-arrow {
+  right: -8px;
+  border-width: 8px 0 8px 8px;
+  border-left-color: hsl(var(--border));
+}
+.shepherd-element[data-popper-placement^='left'] > .shepherd-arrow:before {
+    content: "";
+    right: 1px;
+    margin-top: -8px;
+    border-width: 8px 0 8px 8px;
+    border-left-color: hsl(var(--card));
+}
+
+
+.shepherd-header {
+  background-color: hsl(var(--muted));
+  @apply p-4 rounded-t-lg;
+}
+
+.shepherd-title {
+  @apply text-lg font-heading font-semibold;
+  color: hsl(var(--card-foreground));
+}
+
+.shepherd-cancel-icon {
+  color: hsl(var(--muted-foreground));
+}
+.shepherd-cancel-icon:hover {
+    color: hsl(var(--foreground));
+}
+
+.shepherd-text {
+  @apply p-4 text-sm;
+  color: hsl(var(--muted-foreground));
+}
+
+.shepherd-footer {
+  @apply p-3 flex justify-end gap-2;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.shepherd-button {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-9 px-3;
+}
+
+.shepherd-button-primary {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.shepherd-button-primary:hover {
+    background-color: hsl(var(--primary) / 0.9);
+}
+
+.shepherd-button-secondary {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--secondary-foreground));
+}
+.shepherd-button-secondary:hover {
+    background-color: hsl(var(--secondary) / 0.8);
+}

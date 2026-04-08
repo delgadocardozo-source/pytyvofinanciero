@@ -1,0 +1,53 @@
+Pytyv Financiero — despliegue y facturación (resumen)
+=====================================================
+
+Qué hace Cursor aquí
+---------------------
+Se aplican cambios en esta carpeta (pytyvo_full) en tu PC. Subir eso a Firebase
+lo tenés que hacer vos desde tu máquina con tu cuenta (login + facturación).
+
+1) Activar facturación (Google Cloud)
+---------------------------------------
+- Abrí: https://console.firebase.google.com/project/pytyv-financiero
+- Menú engranaje → "Uso y facturación" / Usage and billing
+- Vinculá una cuenta de facturación de Google Cloud (tarjeta o saldo que mencionás)
+- Sin esto, App Hosting y otros servicios pueden quedar bloqueados
+
+2) Variables de entorno en el backend
+--------------------------------------
+En App Hosting (o donde corra `next build`), configurá al menos:
+- GEMINI_API_KEY  (Genkit / categorización IA; no subas la clave a Git público)
+
+Tu .env local no se sube solo; hay que cargarla en la consola del servicio de deploy.
+
+3) Costos a vigilar
+-------------------
+En apphosting.yaml tenés minInstances: 1 → mantiene instancia encendida (suele costar
+más que minInstances: 0). Para uso personal podés probar bajar a 0 en Firebase Studio
+o en el YAML y volver a desplegar.
+
+4) Cómo llega el código a Firebase
+----------------------------------
+App Hosting hoy suele pedir un repositorio Git (GitHub, GitLab o Bitbucket) conectado
+al proyecto. Si no querés GitHub, podés usar GitLab/Bitbucket con el mismo flujo.
+
+Flujo típico:
+  - Subís el código a un repo privado
+  - En Firebase Console → App Hosting → conectás el repo y la rama
+  - Cada push despliega (o disparás deploy manual según la UI)
+
+Cursor no puede iniciar sesión por vos en Firebase; solo deja el código listo.
+
+5) Probar local antes de deploy
+-------------------------------
+En esta carpeta:
+  npm install
+  npm run dev
+Abrí http://localhost:9002 (según package.json) y probá en el celu por la red local
+misma WiFi: http://TU-IP-PC:9002
+
+6) Cambios recientes para móvil (en este repo)
+-----------------------------------------------
+- manifest.ts → instalable como PWA / “Agregar a inicio” en muchos navegadores
+- Dashboard: carga diferida de DuePayments + FinancialHealth (Recharts) para aligerar
+  el primer render en teléfonos
